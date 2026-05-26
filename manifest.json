@@ -1,13 +1,24 @@
 {
+    "manifest_version": 1,
+    "type": "extension",
     "name": "示例插件",
     "slug": "example",
-    "version": "1.0.0",
     "description": "StuPoint 示例插件，展示插件系统的所有功能接口",
-    "author": "StuPoint",
+    "version": "1.0.0",
+    "icon": null,
+    "authors": [
+        {
+            "name": "StuPoint",
+            "link": "https://github.com/ZHYxulei/StuPoint"
+        }
+    ],
     "class": "ExamplePlugin",
-    "min_stupoint_version": "1.3.0",
     "dependencies": {
         "composer": {},
         "plugins": []
+    },
+    "repository": {
+        "repo": "ZHYxulei/StuPoint_plugin_example",
+        "branch": "main"
     }
 }

@@ -76,22 +76,19 @@ plugins/MyPlugin/
 
 ```json
 {
-    "name": "插件显示名称",
-    "slug": "plugin_slug",
+    "manifest_version": 1,
+    "type": "extension",
+    "name": "示例插件",
+    "slug": "example",
+    "description": "StuPoint 示例插件",
     "version": "1.0.0",
-    "description": "插件功能描述",
-    "author": "作者名称",
-    "class": "MyPluginPlugin",
-    "min_stupoint_version": "1.3.0",
-    "dependencies": {
-        "composer": {
-            "laravel/sanctum": "^3.0",
-            "spatie/laravel-permission": "^5.0"
-        },
-        "plugins": [
-            "student_council"
-        ]
-    }
+    "icon": null,
+    "authors": [
+        { "name": "StuPoint", "link": "https://github.com/ZHYxulei/StuPoint" }
+    ],
+    "class": "ExamplePlugin",
+    "dependencies": { "composer": {}, "plugins": [] },
+    "repository": { "repo": "ZHYxulei/StuPoint_plugin_example", "branch": "main" }
 }
 ```
 
@@ -99,15 +96,21 @@ plugins/MyPlugin/
 
 | 字段 | 类型 | 必须 | 说明 |
 |------|------|------|------|
+| `manifest_version` | number | 是 | 清单格式版本，当前为 `1` |
+| `type` | string | 否 | 插件类型：`extension`（功能扩展）、`theme`（主题）、`framework`（框架） |
 | `name` | string | 是 | 插件的显示名称 |
 | `slug` | string | 是 | 唯一标识符，使用下划线命名（如 `notice_board`） |
-| `version` | string | 是 | 语义化版本号 |
 | `description` | string | 是 | 插件功能描述 |
-| `author` | string | 是 | 作者名称 |
+| `version` | string | 是 | 语义化版本号 |
+| `icon` | string\|null | 否 | 插件图标相对路径 |
+| `authors` | array | 是 | 作者信息列表 |
+| `authors[].name` | string | 是 | 作者名称 |
+| `authors[].link` | string | 是 | 作者链接（GitHub 等） |
 | `class` | string | 是 | 插件主类名（不含命名空间） |
-| `min_stupoint_version` | string | 否 | 最低 StuPoint 版本要求 |
-| `dependencies.composer` | object | 否 | Composer 包依赖，key 为包名，value 为版本约束 |
+| `dependencies.composer` | object | 否 | Composer 包依赖 |
 | `dependencies.plugins` | array | 否 | 依赖的其他插件 slug 列表 |
+| `repository.repo` | string | 否 | GitHub 仓库短地址（owner/repo） |
+| `repository.branch` | string | 否 | 仓库分支名 |
 
 ### 依赖项说明
 
@@ -119,7 +122,7 @@ plugins/MyPlugin/
 **插件依赖** (`dependencies.plugins`)：
 - 启用当前插件前，所列插件必须已启用
 - 如果依赖不满足，系统会阻止启用并提示
-- 示例：`["student_council", "notice_board"]`
+- 示例：`["student_council", "other_plugin"]`
 
 ---
 
@@ -630,16 +633,13 @@ const isMyPluginEnabled = enabledPlugins?.includes('my_plugin') || false;
 
 ```json
 {
-    "name": "公告栏",
+    "name": "示例插件",
     "slug": "example",
     "version": "1.0.0",
-    "description": "简单的公告栏插件，支持发布和管理公告信息",
-    "author": "StuPoint",
+    "description": "StuPoint 示例插件",
+    "authors": [{ "name": "StuPoint", "link": "https://github.com/ZHYxulei/StuPoint" }],
     "class": "ExamplePlugin",
-    "dependencies": {
-        "composer": {},
-        "plugins": []
-    }
+    "dependencies": { "composer": {}, "plugins": [] }
 }
 ```
 
