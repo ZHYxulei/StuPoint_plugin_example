@@ -13,6 +13,11 @@
         }
     ],
     "class": "ExamplePlugin",
+    "requires": {
+        "php": ">=8.4",
+        "laravel": ">=13.0",
+        "stupoint": ">=0.0.1"
+    },
     "dependencies": {
         "composer": {},
         "plugins": []

@@ -87,6 +87,11 @@ plugins/MyPlugin/
         { "name": "StuPoint", "link": "https://github.com/ZHYxulei/StuPoint" }
     ],
     "class": "ExamplePlugin",
+    "requires": {
+        "php": ">=8.4",
+        "laravel": ">=13.0",
+        "stupoint": ">=0.0.1"
+    },
     "dependencies": { "composer": {}, "plugins": [] },
     "repository": { "repo": "ZHYxulei/StuPoint_plugin_example", "branch": "main" }
 }
@@ -107,6 +112,9 @@ plugins/MyPlugin/
 | `authors[].name` | string | 是 | 作者名称 |
 | `authors[].link` | string | 是 | 作者链接（GitHub 等） |
 | `class` | string | 是 | 插件主类名（不含命名空间） |
+| `requires.php` | string | 否 | PHP 版本约束（如 `>=8.4`、`^8.4`） |
+| `requires.laravel` | string | 否 | Laravel 版本约束（如 `>=13.0`） |
+| `requires.stupoint` | string | 否 | StuPoint 版本约束（如 `>=0.0.1`） |
 | `dependencies.composer` | object | 否 | Composer 包依赖 |
 | `dependencies.plugins` | array | 否 | 依赖的其他插件 slug 列表 |
 | `repository.repo` | string | 否 | GitHub 仓库短地址（owner/repo） |

@@ -3,10 +3,10 @@
 namespace Plugins\Example;
 
 use App\Models\Role;
-use Plugins\Plugin as BasePlugin;
 use App\Services\PluginManager;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
+use Plugins\Plugin as BasePlugin;
 use Throwable;
 
 class ExamplePlugin extends BasePlugin
